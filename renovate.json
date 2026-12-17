@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>mbuechner/digestwerk"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the embedded Tomcat family managed by the Spring Boot parent",
+      "managerFilePatterns": ["/^pom\\.xml$/"],
+      "matchStrings": ["<tomcat\\.version>(?<currentValue>[^<]+)</tomcat\\.version>"],
+      "datasourceTemplate": "maven",
+      "depNameTemplate": "org.apache.tomcat.embed:tomcat-embed-core",
+      "versioningTemplate": "maven"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["maven"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "description": "Review wrapper script changes separately from Maven distribution checksums",
+      "matchPackageNames": ["org.apache.maven.wrapper:maven-wrapper"],
+      "automerge": false
+    },
+    {
+      "description": "Keep crash recovery intact (h2database/h2database#4446)",
+      "matchPackageNames": ["com.h2database:h2-mvstore"],
+      "allowedVersions": "!/^2\\.5\\.(250|252)$/",
+      "automerge": false
+    }
+  ]
+}
