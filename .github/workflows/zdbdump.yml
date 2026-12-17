@@ -1,0 +1,44 @@
+name: zdbdump
+
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 8 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Optional historical sha256 digest to scan without publishing
+        type: string
+        required: false
+
+permissions: {}
+
+jobs:
+  zdbdump:
+    name: zdbdump
+    uses: mbuechner/digestwerk/.github/workflows/delivery.yml@7e48df2b2f191fb5dbe00f4e831a1635a78dc388
+    permissions:
+      contents: write
+      packages: write
+      issues: write
+      id-token: write
+    with:
+      service: zdbdump
+      context: '.'
+      test_command: |
+        export JAVA_HOME="$JAVA_HOME_25_X64"
+        export PATH="$JAVA_HOME/bin:$PATH"
+        ./mvnw -B -ntp clean verify
+        docker build --check --platform linux/amd64 .
+      port: 8080
+      ready_path: /actuator/health
+      app_purl: 'pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@'
+      audit_digest: ${{ inputs.digest || '' }}
+      registry_only: ${{ vars.DIGESTWERK_REGISTRY_ONLY != 'false' }}
+    secrets:
+      OPENSHIFT_KUBECONFIG: ${{ secrets.ZDBDUMP_OPENSHIFT_KUBECONFIG }}
