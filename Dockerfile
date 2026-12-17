@@ -8,6 +8,10 @@ RUN mvn -B -ntp ${SOURCE_DATE_EPOCH:+"-Dproject.build.outputTimestamp=$SOURCE_DA
 
 FROM docker.io/library/amazoncorretto:25@sha256:25edc8a361cc321cf897e4798ae408f0fe5f984a0d6bf7c2fd2a5417a1083f90
 LABEL maintainer="Michael Büchner <m.buechner@dnb.de>"
+# Drop this workaround once the Corretto base includes the fixed AL2023 expat.
+RUN if rpm -q expat-2.8.3-1.amzn2023.0.1; then \
+      dnf -y --releasever=2023.12.20261215 upgrade expat-2.11.0-1.amzn2023.0.1 && dnf clean all; \
+    fi
 ENV TZ=Europe/Berlin
 ENV HOME=/home/zdbdump
 ENV ZDBDUMP_PORT=8080
