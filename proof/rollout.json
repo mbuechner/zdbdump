@@ -1,0 +1,27 @@
+{
+  "blocked": "sha256:37c248665f8b48b3e2246ba4586004f329909ec7db248603ff95069765ee7e14",
+  "consecutive_holds": [
+    "sha256:0909908b8552bc2e325e0b092e3df223c836514e35bf373cee7e4bdb6c60c96b",
+    "sha256:0909908b8552bc2e325e0b092e3df223c836514e35bf373cee7e4bdb6c60c96b",
+    "sha256:0909908b8552bc2e325e0b092e3df223c836514e35bf373cee7e4bdb6c60c96b"
+  ],
+  "incident_creations": 1,
+  "attempted_rollouts": [
+    "sha256:0909908b8552bc2e325e0b092e3df223c836514e35bf373cee7e4bdb6c60c96b",
+    "sha256:6bad53912144fece5e18b1837f503a24d9e7877168eb7e66beec1d68705f8acb",
+    "sha256:0909908b8552bc2e325e0b092e3df223c836514e35bf373cee7e4bdb6c60c96b"
+  ],
+  "withdrawn": "sha256:6bad53912144fece5e18b1837f503a24d9e7877168eb7e66beec1d68705f8acb",
+  "failed_probe_http": 404,
+  "restored": "sha256:0909908b8552bc2e325e0b092e3df223c836514e35bf373cee7e4bdb6c60c96b",
+  "pod": "c607ae47bf486596e064ff8401891b2d7cc0c9091a5497ebde402bfcd6c5a1dd",
+  "imageID": "sha256:5ba86c0d1958df580270ccb6bfb9d7629fcfc21cba2998ec4ac1e7efed7f1b60",
+  "manifest_config": "sha256:5ba86c0d1958df580270ccb6bfb9d7629fcfc21cba2998ec4ac1e7efed7f1b60",
+  "health": {
+    "groups": [
+      "liveness",
+      "readiness"
+    ],
+    "status": "UP"
+  }
+}
