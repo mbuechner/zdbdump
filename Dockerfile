@@ -6,7 +6,7 @@ COPY src ./src
 # Use the release commit timestamp when the workflow supplies it.
 RUN mvn -B -ntp ${SOURCE_DATE_EPOCH:+"-Dproject.build.outputTimestamp=$SOURCE_DATE_EPOCH"} clean verify
 
-FROM docker.io/library/amazoncorretto:25@sha256:7fa67318e5625b0aa99cffdef375bf2d70408dec6439ebb5715dc274406f951e
+FROM docker.io/library/amazoncorretto:27@sha256:96d55dc4c9c80c9c5760837c210dc01fa572441694054b921b8c8f414c3bfb9d
 LABEL maintainer="Michael Büchner <m.buechner@dnb.de>"
 # Drop this workaround once the Corretto base includes the fixed AL2023 expat.
 RUN if rpm -q expat-2.8.3-1.amzn2023.0.1; then \
