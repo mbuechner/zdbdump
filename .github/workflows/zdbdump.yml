@@ -33,6 +33,10 @@ jobs:
       test_command: |
         export JAVA_HOME="$JAVA_HOME_25_X64"
         export PATH="$JAVA_HOME/bin:$PATH"
+        # A rate-limited wrapper download can use the same SHA-256 pin on the mirror.
+        if ! ./mvnw --version; then
+          export MVNW_REPOURL=https://maven-central.storage-download.googleapis.com/maven2
+        fi
         ./mvnw -B -ntp clean verify
         docker build --check --platform linux/amd64 .
       port: 8080
